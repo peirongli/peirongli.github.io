@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Rock-Paper-Scissors — Case Study · Peirong LI</title>
-    <meta name="description" content="Case study: Smart RPS, a game-jam rock-paper-scissors against an LLM opponent that talks, lies and keeps secrets — but can't cheat, because fairness is enforced by call ordering, not prompt discipline.">
+    <meta name="description" content="Case study: Smart RPS, a game-jam rock-paper-scissors against an LLM opponent with blind commitments and three difficulty tiers — where the difficulty curve was found to be backwards and rebuilt on 3,000 simulated matches.">
     <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
     <link rel="stylesheet" href="../assets/style.css">
     <script>
@@ -27,7 +27,8 @@
         <ul>
             <li><a href="../index.html">Home</a></li>
             <li><a href="../portfolio.html">Portfolio</a></li>
-            <li><a href="#gamedesign"><span data-lang="en">Design</span><span data-lang="zh">设计</span></a></li>
+            <li><a href="#design"><span data-lang="en">Design</span><span data-lang="zh">设计</span></a></li>
+            <li><a href="#balance"><span data-lang="en">Balance</span><span data-lang="zh">平衡</span></a></li>
             <li><a href="#mechanism"><span data-lang="en">Mechanism</span><span data-lang="zh">机制</span></a></li>
             <li><a href="#hindsight"><span data-lang="en">Hindsight</span><span data-lang="zh">复盘</span></a></li>
             <li class="theme-item"><button id="theme-toggle" type="button" aria-label="Theme: auto (follow system)">&#9684;</button></li>
@@ -43,7 +44,7 @@
                     <button type="button" data-lang-opt="zh">中文</button>
                 </div>
             </div>
-            <p class="case-sub"><span data-lang="en">A game-jam RPS where the AI talks trash, keeps secrets — and can&rsquo;t cheat, by design.</span><span data-lang="zh">一场 game jam 出品的石头剪刀布：AI 会嘴炮、会保密——但它在结构上就作不了弊。</span></p>
+            <p class="case-sub"><span data-lang="en">A game-jam RPS where both sides commit in the dark. It can&rsquo;t cheat, it can&rsquo;t be scripted &mdash; and the difficulty curve had to be rebuilt from 3,000 simulated matches.</span><span data-lang="zh">一场 game jam 出品的石头剪刀布：双方都在信息不对称中承诺。它作不了弊、也写不出剧本——而它的难度曲线，是靠 3000 场模拟重做出来的。</span></p>
             <div class="case-meta">
                 <span class="badge"><span data-lang="en">Agentland Game Jam</span><span data-lang="zh">Agentland Game Jam 作品</span></span>
                 <span class="badge"><span data-lang="en">AI game design</span><span data-lang="zh">AI 游戏设计</span></span>
@@ -51,76 +52,133 @@
                 <a class="badge badge-link" href="https://github.com/peirongli/Smart-RPS" title="GitHub"><span data-lang="en">GitHub repo &#8599;</span><span data-lang="zh">GitHub 仓库 &#8599;</span></a>
                 <a class="badge badge-link" href="https://space.agentlandlab.com/games/smart_rps" title="Agentland"><span data-lang="en">Play the jam build &#8599;</span><span data-lang="zh">在线玩 jam 原版 &#8599;</span></a>
             </div>
-            <p><span data-lang="en">Smart RPS is a conversational twist on rock-paper-scissors. Each round you first declare what you&rsquo;ll throw — you may lie, or keep it secret — the AI answers with its own declaration (it lies too), then both throw for real, and only the actual throws count. The opponent is an LLM talking to a live API with zero scripted dialogue: it reacts to your declaration, adapts to your patterns, and taunts you with memes when it wins.</span><span data-lang="zh">Smart RPS 是对石头剪刀布的一次对话式改造：每轮你先宣告要出什么——可以撒谎、也可以保密——AI 回应你并给出它自己的宣告（它也会骗你），随后双方亮出真实出拳，输赢只看实际。对手是一个直连 API 的 LLM，没有一句写死的台词：它回应你的宣告、适应你的规律，赢了还会发表情包嘲讽你。</span></p>
+            <p><span data-lang="en">Best of three sets, five rounds each. Every round you declare what you&rsquo;ll throw &mdash; you may lie, or keep it secret. The AI answers, but <strong>its own declaration is locked and hidden from you</strong>. You throw against an opponent whose words you can hear but whose tell you cannot, and only actual throws score. Three opponent tiers read your habits to different depths, and a live panel shows you exactly what it thinks it has figured out about you.</span><span data-lang="zh">三局两胜，每局 5 轮。每轮你先宣告要出什么——可以撒谎、也可以保密。AI 会回应，但<strong>它自己的宣告被锁住、你看不到</strong>。你要面对一个能听见说话、却读不到表情的对手，胜负只按实际出拳算。三档对手以不同深度读你的习惯，实时面板会告诉你它究竟以为自己看出了什么。</span></p>
             <ul class="stat-band">
                 <li>
+                    <span class="stat-num">3,000</span>
+                    <span class="stat-label"><span data-lang="en">Simulated matches (40 rounds each) used to calibrate the difficulty curve</span><span data-lang="zh">用于校准难度曲线的模拟对局场次（每场 40 轮）</span></span>
+                </li>
+                <li>
+                    <span class="stat-num">13.9pp</span>
+                    <span class="stat-label"><span data-lang="en">Spread between the best and worst player strategy, down from 37.8pp</span><span data-lang="zh">最优与最劣玩家策略的差距，从 37.8pp 收窄至此</span></span>
+                </li>
+                <li>
+                    <span class="stat-num">6</span>
+                    <span class="stat-label"><span data-lang="en">Quality gates, 132 assertions, from parser units to a 30-round browser run</span><span data-lang="zh">层质量门禁、132 项断言，从解析器单测到 30 轮浏览器实跑</span></span>
+                </li>
+                <li>
                     <span class="stat-num">1</span>
-                    <span class="stat-label"><span data-lang="en">Model call per round — the AI&rsquo;s entire decision</span><span data-lang="zh">每轮模型调用数——即 AI 的全部决策</span></span>
-                </li>
-                <li>
-                    <span class="stat-num">0</span>
-                    <span class="stat-label"><span data-lang="en">Ways for the AI to peek at your throw</span><span data-lang="zh">AI 偷看你出拳的路径数（结构上）</span></span>
-                </li>
-                <li>
-                    <span class="stat-num">60</span>
-                    <span class="stat-label"><span data-lang="en">Real-API verification rounds, all assertions green</span><span data-lang="zh">真实 API 验证轮数，断言全绿</span></span>
-                </li>
-                <li>
-                    <span class="stat-num">$0</span>
-                    <span class="stat-label"><span data-lang="en">Backend cost — static page, no server at all</span><span data-lang="zh">后端成本——纯静态页，根本没有服务器</span></span>
+                    <span class="stat-label"><span data-lang="en">Model call per round &mdash; the AI&rsquo;s entire decision</span><span data-lang="zh">每轮模型调用数——即 AI 的全部决策</span></span>
                 </li>
             </ul>
         </section>
 
-        <section id="gamedesign">
-            <h2><span data-lang="en">The design: one cheap mind-game per round</span><span data-lang="zh">玩法设计：每轮一场廉价的心理博弈</span></h2>
-            <pre class="diagram" aria-label="Round flow diagram">declare (cheap talk)      respond &amp; lock (1 model call)      actual throw       reveal
-     you ────────────────►  AI ─────────────────────────────►  you ────────────►  result
-     may lie / secret            may lie / secret                 real only         real throws only</pre>
+        <section id="design">
+            <h2><span data-lang="en">The design: commit in the dark, on both sides</span><span data-lang="zh">玩法设计：双方都在暗处承诺</span></h2>
+            <pre class="diagram" aria-label="Round flow diagram">declare (cheap talk)     respond &amp; LOCK (1 model call)     throw blind        reveal both
+  you ─────────────────►  AI ─────────────────────────────►  you ────────────►  result
+  may lie / secret         you hear the taunt                 no tell at all     declarations
+                           but NOT its declaration                            + actual throws</pre>
             <ul>
-                <li><span data-lang="en"><strong>Why RPS as the substrate:</strong> everyone already knows the rules, a round takes three seconds, and there is nothing to build except the twist — so the entire design budget goes into the mind-game instead of a tutorial. For a game jam, that arithmetic is the pitch.</span><span data-lang="zh"><strong>为什么选石头剪刀布当基底：</strong>规则人人会、一轮三秒、除了那个&ldquo;变化&rdquo;本身没有任何要造的东西——于是全部设计预算都能花在心理博弈上，而不是新手教学。对一场 game jam 来说，这道算术题就是立项理由。</span></li>
-                <li><span data-lang="en"><strong>The twist:</strong> declarations are cheap talk; only actual throws score. That single rule turns every declaration into a bluffing decision — and hands the AI a real signal to read: each round, your declaration-versus-actual gap leaks a little of your honesty pattern. The &ldquo;secret&rdquo; option exists so the player can refuse to leak it, at the cost of giving up information too.</span><span data-lang="zh"><strong>变化所在：</strong>宣告只是空话，胜负只按实际出拳算。这一条规则让每次宣告都变成一次欺诈决策，也给 AI 留下真实可读的信号——每一轮，你的&ldquo;宣告-实际&rdquo;偏差都在泄漏一点你的诚信模式。&ldquo;保密&rdquo;选项则让玩家可以拒绝泄漏，代价是同样放弃读取对方的信息。</span></li>
-                <li><span data-lang="en"><strong>Symmetric rules make the AI a character:</strong> it also has to declare, lie, or keep secrets; its honesty is observable across rounds; it celebrates wins with meme pop-ups. You are not playing a random number generator — you are playing <em>someone</em>, and modeling that someone is the game.</span><span data-lang="zh"><strong>规则对称让 AI 成为一个&ldquo;角色&rdquo;：</strong>它同样要宣告、撒谎或保密；它的诚信度跨轮可观察；赢了还会用表情包庆祝。你面对的不是一个随机数生成器，而是<em>一个&ldquo;人&rdquo;</em>——给这个&ldquo;人&rdquo;建模，就是游戏本身。</span></li>
-                <li><span data-lang="en"><strong>Language is the game surface:</strong> with an LLM opponent, the chat is not UI copy — reacting to your declaration, adjusting tone, taunting on victory <em>is</em> the gameplay. That is the core AI-game thesis here: the model&rsquo;s language ability becomes the mechanic, and it costs zero assets.</span><span data-lang="zh"><strong>语言即玩法界面：</strong>LLM 对手的对话不是 UI 文案——回应你的宣告、调整语气、赢了嘲讽你，这些<em>本身就是玩法</em>。这是本作最核心的 AI 游戏命题：模型的语言能力直接变成游戏机制，而且零美术资产。</span></li>
+                <li><span data-lang="en"><strong>Why RPS as the substrate:</strong> everyone already knows the rules, a round takes three seconds, and there is nothing to build except the twist &mdash; so the entire design budget goes into the mind-game instead of a tutorial. For a game jam, that arithmetic is the pitch.</span><span data-lang="zh"><strong>为什么选石头剪刀布当基底：</strong>规则人人会、一轮三秒、除了那个&ldquo;变化&rdquo;本身没有任何要造的东西——于是全部设计预算都能花在心理博弈上，而不是新手教学。对一场 game jam 来说，这道算术题就是立项理由。</span></li>
+                <li><span data-lang="en"><strong>The blind commitment is the whole game.</strong> The first version told you the AI&rsquo;s declaration openly. That made you the only transparent side, and the optimal strategy collapsed into &ldquo;read the declaration, then counter it&rdquo; &mdash; the mind-game evaporated. Hiding the declaration while still letting you hear its taunt restores the asymmetry: <em>you hear it, it hears you, neither can see the other&rsquo;s hand</em>. You now infer from fragments whether you&rsquo;re being bluffed, exactly as it infers from yours.</span><span data-lang="zh"><strong>双盲承诺就是整个游戏。</strong>第一版会 openly 告诉你 AI 的宣告。那让你成了唯一透明的一方，最优策略退化成&ldquo;读宣告、反制&ldquo;——心理博弈直接蒸发。把宣告藏起来、但仍让你听见它的嘴炮，信息不对称就回来了：<em>你听得见它，它听得见你，谁都看不到对方的牌</em>。你只能从它的只言片语里推测自己有没有被骗，就像它从你的言行里推测你一样。</span></li>
+                <li><span data-lang="en"><strong>Best-of-three sets exist for a statistical reason, not a scoring one.</strong> The opponent&rsquo;s pattern window is 30 rounds; a single 5-round set is far too short for it to read anything real &mdash; in those 5 rounds it is guessing. Sets are also where the player naturally adjusts strategy, and the board shows in-set state (&ldquo;set 2 &middot; 3/5 &nbsp;this set 2:0&rdquo;) so the tension exists before the final reveal.</span><span data-lang="zh"><strong>三局两胜是统计理由，不是计分理由。</strong>对手的规律窗口是 30 轮，单局 5 轮对它来说短得读不出任何真实规律——那 5 轮里它其实在瞎猜。而小局之间正是玩家调整策略的自然时机；比分板会显示局内状态（&ldquo;第 2 局 · 3/5 轮　本局 2:0&ldquo;），让张力在最终揭晓之前就存在。</span></li>
+                <li><span data-lang="en"><strong>The end-of-match screen shows strategy evolution, not a stat dump.</strong> Per set: how many honest / lying / secret declarations you made and your win rate. The goal is the causal chain &mdash; you chose to bluff, it worked, you leaned in further. And it has to exist at all, because <strong>if you can&rsquo;t see what the opponent read out of you, you have no reason to change anything</strong>; the game degenerates into being analyzed rather than playing.</span><span data-lang="zh"><strong>局末展示的是策略演化，不是统计报表。</strong>逐局列出你做了多少次诚实 / 撒谎 / 保密宣告，以及各局胜率。目标是让玩家看见因果链——你选择虚晃，它奏效了，于是你更大胆。而它必须存在：<strong>看不见自己被读出了什么，就没有反制的动力</strong>，博弈会退化成单方面被分析。</span></li>
             </ul>
             <figure class="case-figure">
-                <img src="../assets/images/smart-rps-game.png" alt="Smart RPS in play: scoreboard, chat with the AI's declarations, a revealed round and the full history panel">
-                <figcaption><span data-lang="en">A real game against DeepSeek: the chat carries the declarations, the panel below keeps both sides honest — declaration and actual, round by round.</span><span data-lang="zh">对 DeepSeek 的一局真实对局：对话区承载宣告博弈，下方面板逐轮记录双方的宣告与实际——谁在骗谁，一目了然。</span></figcaption>
+                <img src="../assets/images/smart-rps-blind.png" alt="The blind commitment moment: the player has declared rock, the AI has answered and its own declaration is locked and hidden, and the player must now choose a real throw with no tell available">
+                <figcaption><span data-lang="en">The blind moment: it has already answered and locked its move, but the declaration you&rsquo;d need to counter it stays hidden. Everything you throw now is a read on its words, not on its hand.</span><span data-lang="zh">双盲时刻：它已经回应并锁定了自己的动作，但那条能让你反制的宣告仍然藏着。此刻你出的任何一拳，都是在读它的话，而不是在读它的牌。</span></figcaption>
+            </figure>
+        </section>
+
+        <section id="balance">
+            <h2><span data-lang="en">The finding: the difficulty curve was backwards</span><span data-lang="zh">那个发现：难度曲线是反的</span></h2>
+            <p><span data-lang="en">Difficulty in an LLM game is usually a line in the prompt. I had three tiers that injected more history, lied more often and quoted their readings back at you &mdash; and then I simulated 3,000 matches per configuration to check whether the tiers were actually harder. They were not. They were <strong>easier</strong>.</span><span data-lang="zh">LLM 游戏里的难度，通常是提示词里的一行字。我做了三档对手：注入更多历史、撒谎更频繁、把读到的规律直接说给你听——然后我用每档 3000 场模拟去验它们是不是真的更难。结果不是。更糟：<strong>更容易</strong>。</span></p>
+            <p><span data-lang="en">The cause was a bug in the mechanic, not the tuning. The AI was countering your <em>declaration</em> instead of your <em>actual throw</em>:</span><span data-lang="zh">根因是机制本身的 bug，不是参数没调好。AI 在克制你的<em>宣告</em>，而不是你的<em>实际出拳</em>：</span></p>
+            <pre class="diagram" aria-label="Why countering declarations backfires">you declare rock, throw rock  (honest)  →  AI counters rock  →  scissors  →  you lose
+you declare rock, throw paper (lying)   →  AI counters rock  →  scissors  →  paper beats it  →  you win</pre>
+            <p><span data-lang="en">So the AI punished honesty and rewarded lying. &ldquo;Always bluff the same way&rdquo; became a winning formula &mdash; and the stronger the tier, the worse it got, because stronger tiers read your declarations more reliably. The tiers I had built as a difficulty ramp were, mechanically, a difficulty <em>un-ramp</em>.</span><span data-lang="zh">于是 AI 在惩罚诚实、奖励撒谎。&ldquo;固定模式撒谎&rdquo;成了必胜公式——而且档位越高越严重，因为更强的档位读你的宣告读得更准。我当成难度爬坡做的三档，机制上其实是一段<em>下坡</em>。</span></p>
+            <ul class="decision-grid">
+                <li>
+                    <h3><span data-lang="en">Fix A &mdash; read the mode, not the announcement</span><span data-lang="zh">修法 A —— 读众数，不读宣告</span></h3>
+                    <p><span data-lang="en">The AI now counters the most common <em>actual</em> throw behind a given declaration (&ldquo;when you declare rock, you actually play paper 70% of the time&rdquo;) and plays against that. Honesty and lying are treated equally, and mixing in randomness leaves the AI with no mode to exploit, so it falls back to a 33% baseline. Result on the hardest tier, 3,000 matches per row: fixed-pattern bluffs fell from 58.5% to 19.4%, honest play moved 20.8% &rarr; 19.4%, pure random held at ~33%. The best-to-worst spread collapsed from <strong>37.8pp to 13.9pp</strong>: no single strategy dominates any more.</span><span data-lang="zh">AI 现在克制的是某个宣告背后<em>最常见的实际出拳</em>（&ldquo;你宣告石头时七成实际出布&ldquo;），并针对那一下手。诚实和撒谎被同等对待，而掺随机会让 AI 无众数可循、退回 33% 基准。最难档、每行 3000 场的结果：固定模式撒谎从 58.5% 降到 19.4%，固定诚实 20.8% &rarr; 19.4%，纯随机稳在 ~33%。最优与最劣策略的差距从 <strong>37.8pp 收窄到 13.9pp</strong>：再没有任何单一策略能碾压。</span></p>
+                </li>
+                <li>
+                    <h3><span data-lang="en">Fix B &mdash; a counter has to be able to miss</span><span data-lang="zh">修法 B —— 反制必须允许落空</span></h3>
+                    <p><span data-lang="en">Even with a correct read, a tier that always counters is unbeatable, so each tier also carries a deliberate misread rate (10&ndash;30%) and a counter rate that stays under half. This is also the game-design reason the hardest tier must concede: the Mind Reader is required to say &ldquo;I might be reading you wrong again&rdquo; when your throws turn unpredictable. And it does have a real weakness &mdash; mix your throws evenly and its pattern analysis collapses, and it admits it in dialogue. <strong>Randomisation is the counterplay, and the game tells you that.</strong></span><span data-lang="zh">即便读对了，一个永远反制的档位就是不可战胜的。所以每档还带一个刻意误判率（10&ndash;30%），反制率也刻意压在五成以下。这也是最难档必须留错的设计理由：当你的出拳变得不可预测时，读心者必须开口承认&ldquo;可能我又看错了&ldquo;。它也确实有个真实弱点——把出拳掺匀，它的规律分析就会失效，并在对话里承认跟不上了。<strong>掺随机就是反制手段，而且游戏会明着告诉你这件事。</strong></span></p>
+                </li>
+            </ul>
+            <div class="table-wrap" data-lang="en">
+                <table class="case-table">
+                    <thead><tr><th>Player strategy (hardest tier)</th><th>Before Fix A</th><th>After</th><th>Read</th></tr></thead>
+                    <tbody>
+                        <tr><td>Fixed-pattern bluffing</td><td>58.5%</td><td>19.4%</td><td>The dominant exploit, removed</td></tr>
+                        <tr><td>Fixed honest play</td><td>20.8%</td><td>19.4%</td><td>Now equal to bluffing &mdash; that is the point</td></tr>
+                        <tr><td>Pure random</td><td>33.0%</td><td>33.3%</td><td>The stable floor</td></tr>
+                        <tr><td><strong>Best &minus; worst spread</strong></td><td><strong>37.8pp</strong></td><td><strong>13.9pp</strong></td><td>No strategy dominates</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-wrap" data-lang="zh">
+                <table class="case-table">
+                    <thead><tr><th>玩家策略（最难档）</th><th>修法前</th><th>修法后</th><th>解读</th></tr></thead>
+                    <tbody>
+                        <tr><td>固定模式撒谎</td><td>58.5%</td><td>19.4%</td><td>那个必胜漏洞被拆掉了</td></tr>
+                        <tr><td>固定诚实</td><td>20.8%</td><td>19.4%</td><td>现在与撒谎持平——这正是目的</td></tr>
+                        <tr><td>纯随机</td><td>33.0%</td><td>33.3%</td><td>稳定的下限</td></tr>
+                        <tr><td><strong>最优 &minus; 最劣差距</strong></td><td><strong>37.8pp</strong></td><td><strong>13.9pp</strong></td><td>再无单一策略可碾压</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="callout">
+                <p><span data-lang="en"><strong>The thresholds are calibrated too, not eyeballed.</strong> Reporting a pattern needs 5 samples, because in a 10-round window there is a <strong>62.6%</strong> chance some declaration simply appears 5 times by chance &mdash; a lower bar makes the opponent report noise as a pattern, and the player discovers it in one move and stops trusting it. Randomisation is declared at 50%: simulated 100,000 uniform-random 30-round runs, where the top throw peaks at a 40% median and a 53.3% 95th percentile. A 45% cut would have flagged ~40% of genuinely random players as &ldquo;still predictable&rdquo;. That is also why statistics run on a 30-round window while only the last 10 rounds of raw detail go to the model: the conclusions need the sample size, the detail is what costs tokens.</span><span data-lang="zh"><strong>阈值也是校准出来的，不是拍脑袋定的。</strong>报一条规律需要 5 个样本，因为在 10 轮窗口里某个宣告纯粹偶然出现 5 次的概率高达 <strong>62.6%</strong>——门槛再低，对手就会把噪声当规律报出来，玩家一试就发现是假的，从此不再信它。而它的人格武器恰恰是可信度。随机化判定取 50%：模拟 10 万次 30 轮三拳均匀随机，最大拳占比中位数 40%、95 分位 53.3%；若取 45%，会有约 40% 的真随机玩家被误判成&ldquo;还在用规律&ldquo;。这也是统计走 30 轮、而只把最近 10 轮明细喂给模型的原因：结论需要样本量，明细才是 token 成本所在。</span></p>
+            </div>
+            <figure class="case-figure">
+                <img src="../assets/images/smart-rps-profile.png" alt="Mid-game screenshot with the reveal panel, the full history, and the live opponent profile showing honesty rate, throw distribution and the pattern it believes it has found">
+                <figcaption><span data-lang="en">The opponent&rsquo;s model of you, updated live: honesty rate, throw distribution, and the patterns it believes it has spotted &mdash; with the most dangerous one flagged in red. Red is deliberate: you can break a pattern on purpose.</span><span data-lang="zh">对手眼中的你，实时更新：诚信度、出拳分布、以及它自认已经发现的规律——最危险的那条标红。标红是故意的：你完全可以刻意把它打乱。</span></figcaption>
             </figure>
         </section>
 
         <section id="mechanism">
-            <h2><span data-lang="en">An AI opponent you can trust</span><span data-lang="zh">一个值得信任的 AI 对手</span></h2>
-            <p><span data-lang="en">In a psychological game, the moment you suspect the AI is peeking, the game is dead. So fairness is enforced by architecture — three moves, all verifiable by reading the code:</span><span data-lang="zh">心理博弈游戏里，只要你开始怀疑 AI 在偷看，游戏就死了。所以公平性由架构保证——三个动作，全部可以靠读代码验证：</span></p>
+            <h2><span data-lang="en">Where the model stops and the code starts</span><span data-lang="zh">模型在哪里停下，代码从哪里接手</span></h2>
+            <p><span data-lang="en">An LLM opponent has exactly one move per round, and a great deal of the game has to be guaranteed by architecture rather than requested in prose. Four boundaries I made explicit:</span><span data-lang="zh">LLM 对手每轮只有一个动作，而游戏里很大一部分必须由架构保证、而不是在提示词里请求。四个我明确划下的边界：</span></p>
             <ul class="decision-grid">
                 <li>
-                    <h3><span data-lang="en">1 · Commit before reveal — anti-cheat by call ordering</span><span data-lang="zh">1 · 先承诺后揭晓——靠调用时序防作弊</span></h3>
-                    <p><span data-lang="en">The AI&rsquo;s actual throw is locked inside the one model call that answers your declaration — <strong>before</strong> you choose your real throw. It cannot react to your move even in principle: no code path could. The guarantee lives in the ordering, not in a prompt asking the model to behave. A suspicious player can verify it by reading one comment at the top of <code>game.js</code>.</span><span data-lang="zh">AI 的实际出拳在&ldquo;回应你宣告&rdquo;的那一次模型调用里就已锁定——<strong>早于</strong>你选真实出拳。它在原理上就无法针对你的动作反应：不存在能做到这一点的代码路径。保证写在调用顺序里，而不是写在求模型自觉的 prompt 里。起疑的玩家读 <code>game.js</code> 顶部一段注释即可自行验证。</span></p>
+                    <h3><span data-lang="en">1 · Throws are rolled in code, not asked for in a prompt</span><span data-lang="zh">1 · 出拳由代码掷骰，不在提示词里请求</span></h3>
+                    <p><span data-lang="en">This one came from a measurement, not a principle. The honest rate was originally written into the prompt (&ldquo;about 75% of the time your declaration matches your actual throw&rdquo;) &mdash; and DeepSeek could not execute the probability instruction: it read it as <em>&ldquo;you should be more suspicious of the player&rdquo;</em> and started deliberately inverting, collapsing all three tiers to an 8% honesty rate. So <code>rollMove()</code> rolls declaration and actual in JavaScript and the model only transcribes the result and writes the taunt. When the two disagree, the code wins &mdash; that value is what the anti-cheat ordering depends on.</span><span data-lang="zh">这一条来自实测，不是原则。诚实率最初写在提示词里（&ldquo;约 75% 的时候宣告与实际一致&ldquo;）——而 DeepSeek 执行不了概率指令：它把这句话读成<em>&ldquo;你应该更怀疑玩家&ldquo;</em>，于是故意把宣告与实际反着来，三档诚实率全部塌到 8%。现在 <code>rollMove()</code> 在 JavaScript 里掷出宣告与实际，模型只负责照抄结果并写 taunt。两者不一致时以代码为准——那个值正是防作弊时序所依赖的。</span></p>
                 </li>
                 <li>
-                    <h3><span data-lang="en">2 · Fail loudly, never fake a move</span><span data-lang="zh">2 · 宁可报错，绝不替 AI 出拳</span></h3>
-                    <p><span data-lang="en">The jam-era version had a silent fallback: if the model&rsquo;s reply couldn&rsquo;t be parsed, the game picked a random move for the AI and play continued. I removed it. A parse failure now retries once, then errors visibly and voids the round. A silent random move would poison every later win with doubt — &ldquo;did I beat the AI, or did I beat the dice?&rdquo;</span><span data-lang="zh">jam 版有一个静默兜底：模型回应解析失败时，游戏替 AI 随机出一拳继续玩。重构时我删掉了它。现在解析失败会重试一次，然后显式报错、本轮作废。静默的随机出拳会让此后每一次胜利都被怀疑腐蚀——&ldquo;我赢的是 AI，还是骰子？&rdquo;</span></p>
+                    <h3><span data-lang="en">2 · Commit before reveal &mdash; anti-cheat by call ordering</span><span data-lang="zh">2 · 先承诺后揭晓——靠调用时序防作弊</span></h3>
+                    <p><span data-lang="en">The AI&rsquo;s declaration and actual throw are both locked inside the one model call that answers your declaration &mdash; <strong>before</strong> you choose your real throw. It cannot react to your move even in principle: no code path could. The guarantee lives in the ordering, not in a prompt asking the model to behave. Hiding its declaration changed only the <em>display timing</em>, never the call order. A suspicious player can verify the whole thing by reading one comment at the top of <code>game.js</code>.</span><span data-lang="zh">AI 的宣告与实际出拳，都在&ldquo;回应你宣告&rdquo;的那一次模型调用里锁定——<strong>早于</strong>你选真实出拳。它在原理上就无法针对你的动作反应：不存在能做到这一点的代码路径。保证写在调用顺序里，而不是写在求模型自觉的 prompt 里。隐藏宣告只改了<em>显示时机</em>，从未改动调用时序。起疑的玩家读 <code>game.js</code> 顶部一段注释即可自行验证。</span></p>
                 </li>
                 <li>
-                    <h3><span data-lang="en">3 · No backend, bring your own key</span><span data-lang="zh">3 · 无后端，自带 key</span></h3>
-                    <p><span data-lang="en">The whole game is a zero-build static page. Requests go straight from your browser to the provider you choose; the key lives in localStorage; there is nothing to leak because there is no server. A bundled mock server lets you play the full loop without spending a single token — which is also how the automated tests run.</span><span data-lang="zh">整个游戏是零构建的纯静态页。请求由浏览器直连你选择的服务商，key 只存在 localStorage，没有服务器就什么都不会泄漏。附带 mock 服务器，不花一个 token 也能玩通全流程——自动化测试跑的也是这条路。</span></p>
+                    <h3><span data-lang="en">3 · Model output is untrusted input</span><span data-lang="zh">3 · 模型输出是不可信输入</span></h3>
+                    <p><span data-lang="en">Every string the model returns is inserted with <code>textContent</code>, never <code>innerHTML</code> &mdash; with an XSS case in the test suite to keep it that way. If the reply can&rsquo;t be parsed, the game retries once, then errors visibly and voids the round; it never picks a move for the AI. And a failed <em>declaration</em> parse is never disguised as &ldquo;the AI chose to keep secret&rdquo; &mdash; that would silently delete the only material the mind-game has, with neither side noticing.</span><span data-lang="zh">模型返回的每一个字符串都用 <code>textContent</code> 插入 DOM，绝不进 <code>innerHTML</code>——测试里留了 XSS 用例守住这条线。回应解析失败时先重试一次，然后显式报错、本轮作废，绝不替 AI 出拳。而<em>宣告</em>解析失败也绝不被伪装成&ldquo;AI 选择保密&ldquo;——那会悄悄抹掉心理博弈唯一的素材，而双方都察觉不到。</span></p>
+                </li>
+                <li>
+                    <h3><span data-lang="en">4 · No backend, bring your own key</span><span data-lang="zh">4 · 无后端，自带 key</span></h3>
+                    <p><span data-lang="en">The game is a zero-build static page; requests go straight from your browser to the provider you pick and the key lives in localStorage, so there is no server to leak it to. A bundled mock server with seven switchable model behaviours lets you play and test the whole loop without spending a token &mdash; and the six quality gates (132 assertions, from parser units to a 30-round browser run across all three tiers) run on it. A separate script covers what mock cannot: whether the real model actually behaves as designed.</span><span data-lang="zh">整个游戏是零构建纯静态页：请求由浏览器直连你选择的服务商，key 只存在 localStorage，没有服务器可以泄漏。附带的 mock 服务器模拟 7 种可切换的模型行为，不花一个 token 就能玩通、跑通全流程——六层质量门禁（132 项断言，从解析器单测到三档难度 30 轮浏览器实跑）都跑在它上面。另有脚本专门补 mock 覆盖不到的部分：真实模型是否真的按设计行事。</span></p>
                 </li>
             </ul>
             <figure class="case-figure">
-                <img src="../assets/images/smart-rps-start.png" alt="Start screen with provider presets, API key field and the privacy note about browser-only storage">
-                <figcaption><span data-lang="en">The start screen: pick a provider, paste your key, play. The privacy promise is structural — there is no server to send it to.</span><span data-lang="zh">开始界面：选服务商、贴 key、开玩。隐私承诺是结构性的——根本不存在可以把 key 发过去的服务器。</span></figcaption>
+                <img src="../assets/images/smart-rps-difficulty.png" alt="Start screen showing the three opponent tiers with their descriptions, plus provider preset, API key field and base URL">
+                <figcaption><span data-lang="en">The three opponents, and the setup screen. Difficulty is a set of injected-information levels and deliberate miss rates &mdash; not a line in the prompt asking the model to be good at the game.</span><span data-lang="zh">三档对手，以及开始界面。难度是一组可配置的注入信息量与刻意误判率——而不是在提示词里请模型&ldquo;打好一点&ldquo;。</span></figcaption>
             </figure>
         </section>
 
         <section id="hindsight">
             <h2><span data-lang="en">What shipped, and what I&rsquo;d do differently</span><span data-lang="zh">交付了什么，以及如果重来</span></h2>
-            <p><span data-lang="en"><strong>What shipped:</strong> the original jam build is still playable online; the refactored open-source version splits the 855-line god class into three modules (AI / game / UI), adds persistence, and ships with a mock server plus 60 real-API verification rounds covering scoring, anti-spoiler display, refresh recovery and the easter egg.</span><span data-lang="zh"><strong>交付状态：</strong>jam 原版仍在线可玩；重构后的开源版把 855 行的上帝类拆成三个模块（AI / 游戏 / UI），补了持久化，附带 mock 服务器，并用 60 轮真实 API 验证覆盖判分、防剧透展示、刷新恢复与彩蛋。</span></p>
+            <p><span data-lang="en"><strong>What shipped:</strong> the jam build is still playable online. The open-source version added the blind commitment, three opponent tiers, the live profile panel and the end-of-match strategy review &mdash; and, more importantly, the measurement layer: 3,000-match balance simulations, a threshold calibration, and six quality gates over 132 assertions. The honest test of a talking opponent still needs a real API, so that lives in a separate script: it checks taunt specificity, whether the three tiers produce distinguishable honesty rates, whether the hardest tier quotes the profile rather than guessing, and whether it concedes once you randomise. On DeepSeek: 62% / 52% / 24% honesty against 75% / 50% / 30% targets, zero parse failures.</span><span data-lang="zh"><strong>交付状态：</strong>jam 原版仍在线可玩。开源版加上了双盲承诺、三档对手、实时画像面板与局末策略复盘——更重要的是测量层：3000 场平衡模拟、阈值校准，以及 132 项断言、六层质量门禁。会说话的对手到底有没有按设计行事，仍然只能用真实 API 验，所以单独写了一个脚本：检查 taunt 是否针对具体轮次、三档是否产生可区分的诚实率、最难档是否引用画像而非凭空猜、以及你掺随机后它是否认输。DeepSeek 实测诚实率 62% / 52% / 24%（目标 75% / 50% / 30%），零解析失败。</span></p>
             <ol>
-                <li><span data-lang="en"><strong>Ship the player modeling explicitly.</strong> Today the AI receives raw recent history and mines patterns by itself; &ldquo;reads your bluffing patterns&rdquo; deserves a real mechanic — structured stats (declaration-actual deviation rate, throw frequency) fed into the prompt, so the adaptation is visible, tunable and honest, instead of emergent and fragile.</span><span data-lang="zh"><strong>把玩家建模做成显式机制。</strong>现在 AI 拿到的是原始历史、靠自己挖掘规律；&ldquo;会读你的虚晃规律&rdquo;这个承诺配得上一个真实机制——把结构化统计（宣告-实际偏差率、出拳频率）直接喂进 prompt，让&ldquo;适应&rdquo;可见、可调、可预期，而不是涌现的、碰运气的。</span></li>
-                <li><span data-lang="en"><strong>Measure the fun, not just the loop.</strong> 60 automated API rounds prove the mechanics work; nothing yet proves the game is engaging. The next iteration belongs to playtests: watch real people bluff, count rounds per session, and iterate the declaration design on retention rather than on my own taste.</span><span data-lang="zh"><strong>度量&ldquo;好玩&rdquo;，而不只是&ldquo;能玩&rdquo;。</strong>60 轮自动化 API 验证只证明机制正确，还没有任何证据证明游戏有趣。下一轮迭代应该交给 playtest：看真人怎么撒谎、数每人平均玩几轮、用留存数据迭代宣告设计，而不是靠我自己的口味。</span></li>
-                <li><span data-lang="en"><strong>Give declarations more texture.</strong> A declaration is currently one of four buttons. Tiered trash talk, directed claims (&ldquo;you always lie after a loss&rdquo;), reactions to streaks — the cheapest content in an LLM game is more language, and the psychological layer is where it should be spent.</span><span data-lang="zh"><strong>让宣告更有层次。</strong>现在宣告只是四个按钮之一。分级的嘴炮、有指向性的断言（&ldquo;你输了之后必撒谎&rdquo;）、对连胜连败的反应——LLM 游戏里最便宜的内容就是更多的语言，而心理博弈层正是最该花它的地方。</span></li>
+                <li><span data-lang="en"><strong>One player sequence cannot tell you if a game is balanced.</strong> The first difficulty tuning was done by playing it myself against the real model, and the win-rate column in my own README says so: one sequence of moves, nowhere near a sample. Balance conclusions came from simulation instead, and the simulated balance is what contradicted me &mdash; the tiers were easier, not harder. The instinct to &ldquo;just play it a few times&rdquo; is the trap; the tiers would have shipped broken.</span><span data-lang="zh"><strong>一条玩家操作序列，判不出游戏是否平衡。</strong>最初的难度调优是我自己对着真实模型玩出来的，我自己在 README 里也标注了：只有一条操作序列，远不是样本。而模拟给出的平衡结论恰恰推翻了我——三档不是更难，是更容易。&ldquo;自己多玩几把&ldquo;正是陷阱所在；否则那三档会带着反向曲线发布出去。</span></li>
+                <li><span data-lang="en"><strong>Make the mechanic symmetric before you tune it.</strong> The backwards curve wasn&rsquo;t a parameter problem and no amount of prompt iteration would have found it. The bug was structural: the AI was optimising against the wrong signal. Worth a rule for any game with an adaptive opponent &mdash; verify that the opponent is reading the same thing the player is being scored on, before touching any weights.</span><span data-lang="zh"><strong>先让机制对称，再去调它。</strong>那条反向曲线不是参数问题，再怎么迭代提示词也找不出来。bug 是结构性的：AI 在优化一个错误的信号。对任何带自适应对手的游戏都值得立一条规矩——在碰任何权重之前，先确认对手读的是和玩家被判定同一个东西。</span></li>
+                <li><span data-lang="en"><strong>132 assertions still do not prove the game is fun.</strong> Every mechanic is covered and the balance is measured, but nothing yet says anyone enjoys it. That gap needs playtests &mdash; watch real people bluff, count rounds per session, and iterate the declaration design on retention rather than on my own taste. The one thing I&rsquo;d add first is a stronger counterplay signal: the profile panel already shows what was read, but it doesn&rsquo;t yet reward deliberately breaking a pattern.</span><span data-lang="zh"><strong>132 项断言仍然不能证明游戏好玩。</strong>所有机制都有覆盖、平衡也有实测，但还没有任何证据说明有人玩得开心。这个缺口只能靠 playtest 补——看真人怎么撒谎、数每人平均玩几轮、用留存迭代宣告设计，而不是靠我自己的口味。若要再加一件事，我会先强化反制信号：画像面板已经展示了&ldquo;被读出什么&ldquo;，但还没有奖励&ldquo;刻意把规律打乱&ldquo;这个动作。</span></li>
             </ol>
-            <p class="case-src"><span data-lang="en"><a href="https://space.agentlandlab.com/games/smart_rps">Play the jam build</a> · <a href="https://github.com/peirongli/Smart-RPS">Read the source</a></span><span data-lang="zh"><a href="https://space.agentlandlab.com/games/smart_rps">在线玩 jam 原版</a> · <a href="https://github.com/peirongli/Smart-RPS">在 GitHub 读源码</a></span></p>
+            <figure class="case-figure">
+                <img src="../assets/images/smart-rps-summary.png" alt="End-of-match screen showing the three-set result and a per-set table of honest, lying and secret declaration counts alongside win rates, with a tailored takeaway">
+                <figcaption><span data-lang="en">The end-of-match review: per-set honest / lying / secret counts and win rates, with a takeaway written for how honest you actually were.</span><span data-lang="zh">整场复盘：逐局的诚实 / 撒谎 / 保密次数与胜率，以及一条按你实际诚实度写的针对性建议。</span></figcaption>
+            </figure>
+            <p class="case-src"><span data-lang="en"><a href="https://github.com/peirongli/Smart-RPS">Read the source &amp; the balance simulation script</a> · <a href="https://space.agentlandlab.com/games/smart_rps">Play the jam build</a></span><span data-lang="zh"><a href="https://github.com/peirongli/Smart-RPS">读源码与平衡模拟脚本</a> · <a href="https://space.agentlandlab.com/games/smart_rps">在线玩 jam 原版</a></span></p>
         </section>
     </main>
 
