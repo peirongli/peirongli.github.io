@@ -133,7 +133,7 @@
 
         <section id="decisions">
             <h2><span data-lang="en">Key decisions, and what I ruled out</span><span data-lang="zh">关键决策，以及被否掉的方案</span></h2>
-            <p><span data-lang="en">Every decision below is recorded with its options, evidence, costs, and revisit conditions in <a href="https://github.com/peirongli/Note-Jarvis/blob/main/docs/TRADEOFFS.md">docs/TRADEOFFS.md</a> &mdash; the point is proving &ldquo;every decision has evidence and cost awareness&rdquo;, not post-hoc rationalization.</span><span data-lang="zh">以下每条决策的选项、证据、代价和重访条件都完整记录在 <a href="https://github.com/peirongli/Note-Jarvis/blob/main/docs/TRADEOFFS.md">docs/TRADEOFFS.md</a>——目的是证明&ldquo;每个决策都有证据和代价意识&rdquo;，而不是事后合理化。</span></p>
+            <p><span data-lang="en">Every decision below is recorded with its options, evidence, costs, and revisit conditions in <a href="https://github.com/peirongli/Note-Jarvis/blob/main/docs/TRADEOFFS.md">docs/TRADEOFFS.md</a> &mdash; the point is proving &ldquo;every decision has evidence and cost awareness&rdquo;, not post-hoc rationalization.</span><span data-lang="zh">每条决策的选项、证据、代价和重访条件都记在 <a href="https://github.com/peirongli/Note-Jarvis/blob/main/docs/TRADEOFFS.md">docs/TRADEOFFS.md</a>。写下来是为了让每个决定有据可查、知道代价，不是事后补一套说法。</span></p>
             <ul class="decision-grid">
                 <li>
                     <h3><span data-lang="en">1 · Local heuristics over LLM extraction — decided by measurement, not by faith</span><span data-lang="zh">1 · 本地启发式而非 LLM 抽取——由测量决定，不靠信仰</span></h3>
@@ -158,11 +158,11 @@
                             </tbody>
                         </table>
                     </div>
-                    <p><span data-lang="en">The nuance matters: this is <strong>not</strong> &ldquo;LLMs are bad&rdquo; — it is &ldquo;this prompt + model combination loses to free rules&rdquo; (the prompt lists the type vocabulary but teaches no assignment policy). The revisit conditions are written down: if a model clears 95% on the frozen contract, the decision reopens.</span><span data-lang="zh">细节很重要：这<strong>不是</strong>&ldquo;LLM 不行&rdquo;，而是&ldquo;当前 prompt + 模型组合输给了免费的规则&rdquo;（prompt 只列了类型词表、没教分配策略）。重访条件已写明：若某模型在冻结契约下达到 95%，该决策重新打开。</span></p>
+                    <p><span data-lang="en">The nuance matters: this is <strong>not</strong> &ldquo;LLMs are bad&rdquo; — it is &ldquo;this prompt + model combination loses to free rules&rdquo; (the prompt lists the type vocabulary but teaches no assignment policy). The revisit conditions are written down: if a model clears 95% on the frozen contract, the decision reopens.</span><span data-lang="zh">这里要分清楚：<strong>不是</strong>"LLM 不行"，是"当时那套 prompt 加模型，打不过免费的规则"（prompt 只列了类型词表，没教怎么分配）。重访条件也写下了：如果某个模型在冻结契约下做到 95%，这条决策就重新讨论。</span></p>
                 </li>
                 <li>
                     <h3><span data-lang="en">2 · Human arbitration over auto-resolve — because I got burned by my own bug</span><span data-lang="zh">2 · 人工仲裁而非自动覆盖——因为我自己被自己的 bug 教育过</span></h3>
-                    <p><span data-lang="en">An early dedupe bug silently merged conflicting fact pairs on read/write; an old confirmed fact got absorbed with dangling citations. That P0 incident — invisible to unit tests that never passed through the load/save loop — is the strongest evidence for why &ldquo;silently overwrite&rdquo; is the wrong default for a trust product. Conflicts now surface as side-by-side proposals; the user decides with one click.</span><span data-lang="zh">早期一个 dedupe bug 在读写时静默合并了相互冲突的事实对，旧的已确认事实被吸收、引用悬空。这个单测从未暴露的 P0 事故，是对&ldquo;静默覆盖不配当信任型产品默认值&rdquo;最有力的证据。冲突现在以新旧对照的提案形式浮出，用户一次点击完成裁决。</span></p>
+                    <p><span data-lang="en">An early dedupe bug silently merged conflicting fact pairs on read/write; an old confirmed fact got absorbed with dangling citations. That P0 incident — invisible to unit tests that never passed through the load/save loop — is the strongest evidence for why &ldquo;silently overwrite&rdquo; is the wrong default for a trust product. Conflicts now surface as side-by-side proposals; the user decides with one click.</span><span data-lang="zh">早期有个 dedupe bug，读写时把互相冲突的事实悄悄合并了：旧的已确认事实被吸收掉，留下悬空的引用。这个 P0 单测没查出来——因为它没走完整的读写流程。它让我确定了一件事：信任型产品不能默认静默覆盖。现在冲突会并排列成新旧两个提案，用户点一下就能裁决。</span></p>
                 </li>
                 <li>
                     <h3><span data-lang="en">3 · An honest regression: stemming won externally, lost internally</span><span data-lang="zh">3 · 一次诚实的回归：词干化在外部赢、在内部输</span></h3>
@@ -170,14 +170,14 @@
                 </li>
                 <li>
                     <h3><span data-lang="en">4 · A negative result, settled: retrieval-layer abstention</span><span data-lang="zh">4 · 一个定案的负结果：检索层弃答</span></h3>
-                    <p><span data-lang="en">Could the retrieval layer refuse to answer when the corpus doesn't contain the fact? I simulated five rule variants offline across all 500 external questions. Best case: 2 abstention questions fixed, 13 answerable questions wrongly zeroed. No threshold separates the populations — abstention is answer-layer work. Zero code changes shipped; the value was <strong>not</strong> investing further in a wrong direction.</span><span data-lang="zh">检索层能否在&ldquo;语料不含所问事实&rdquo;时拒绝回答？离线模拟了 5 个规则变体、跑完全部 500 道外部题：最好的变体 +2 道弃答修复、&minus;13 道正常题被错杀。两个种群不存在可分阈值——弃答是答案层的职责。零代码变更收口；这条决策的价值在于<strong>避免了在错误方向上继续投入</strong>。</span></p>
+                    <p><span data-lang="en">Could the retrieval layer refuse to answer when the corpus doesn't contain the fact? I simulated five rule variants offline across all 500 external questions. Best case: 2 abstention questions fixed, 13 answerable questions wrongly zeroed. No threshold separates the populations — abstention is answer-layer work. Zero code changes shipped; the value was <strong>not</strong> investing further in a wrong direction.</span><span data-lang="zh">检索层能不能在"笔记里根本没有这个事实"时拒绝回答？我离线跑了 5 种规则变体，全过 500 道外部题：最好的一种修好了 2 道该弃答的，却错杀了 13 道本来能答的。两类题之间没有能分开的阈值——弃答该由答案层做。最后没改一行代码，<strong>省下了在错方向上继续投入的时间</strong>。</span></p>
                 </li>
             </ul>
         </section>
 
         <section id="evaluation">
             <h2><span data-lang="en">Evaluation: the harness shipped before the features settled</span><span data-lang="zh">评测：harness 先于功能定型</span></h2>
-            <p><span data-lang="en">AI features without measurement are hypotheses. I built the eval first — it ended up consuming about a third of the shipping time, and at least 3 of the 16 closed loops (the hybrid structural gap, the auto-confirm safety hole, the dedupe P0) <strong>could only have been found by evaluation</strong>.</span><span data-lang="zh">没有度量的 AI 功能只是假设。我先建了评测——它最终占了约三分之一交付工时，而 16 个闭环里至少 3 个（hybrid 结构性漏召回、自动确认安全漏洞、dedupe P0）<strong>只有评测才可能暴露</strong>。</span></p>
+            <p><span data-lang="en">AI features without measurement are hypotheses. I built the eval first — it ended up consuming about a third of the shipping time, and at least 3 of the 16 closed loops (the hybrid structural gap, the auto-confirm safety hole, the dedupe P0) <strong>could only have been found by evaluation</strong>.</span><span data-lang="zh">AI 功能没有度量，就只能算个假设。我先搭了评测，最后它占了大约三分之一的工时；16 个闭环里至少 3 个（hybrid 结构性漏召回、自动确认安全漏洞、dedupe P0），<strong>只有评测才查得出来</strong>。</span></p>
             <div class="table-wrap" data-lang="en">
                 <table class="case-table">
                     <thead><tr><th>Layer</th><th>What it is</th><th>Headline</th></tr></thead>
@@ -196,7 +196,7 @@
                     </tbody>
                 </table>
             </div>
-            <p><span data-lang="en"><strong>Overfit checks built in.</strong> When I hand-curated synonym clusters and near-duplicate folding to close internal gaps, the external 500-question run stayed byte-identical (zero changed questions, zero folds) — proof the fixes fire only on the gap they were written for, not on the benchmark.</span><span data-lang="zh"><strong>内建过拟合检查。</strong>手工策展同义词簇和近重复折叠关闭内部缺口后，外部 500 题逐字节零变化（0 题改变、0 次折叠）——证明修复只对它们针对的缺口触发，而非面向基准调参。</span></p>
+            <p><span data-lang="en"><strong>Overfit checks built in.</strong> When I hand-curated synonym clusters and near-duplicate folding to close internal gaps, the external 500-question run stayed byte-identical (zero changed questions, zero folds) — proof the fixes fire only on the gap they were written for, not on the benchmark.</span><span data-lang="zh"><strong>内置过拟合检查。</strong>手工加了同义词簇和近重复折叠来补内部缺口之后，外部 500 题的逐字节结果没变（0 题改动、0 次折叠）——说明这些修复只作用在它们针对的缺口上，没有对着基准调参。</span></p>
             <div class="callout">
                 <p><span data-lang="en"><strong>An example loop (the safety one).</strong> An adversarial case — a hedged statement like &ldquo;the team probably uses React&rdquo;, confidence 0.95, quote present — slipped through the auto-confirm gate. Root cause: the gate did not detect hedging language. Fix: a hedge-pattern check. Re-measured on the expanded 8-case adversarial set: false-positive rate 16.7% &rarr; 0%, locked with a unit test. Measure &rarr; root-cause &rarr; fix &rarr; re-measure &rarr; lock.</span><span data-lang="zh"><strong>闭环示例（安全这条）。</strong>一条对抗样本——&ldquo;团队大概用 React&rdquo;式的对冲表述，置信度 0.95、引文在场——穿过了自动确认门。根因：门没有检测对冲语言。修复：加入对冲模式检查。在扩充到 8 例的对抗集上复测：误判率 16.7% &rarr; 0%，并以单测锁死。度量 &rarr; 根因 &rarr; 修复 &rarr; 复测 &rarr; 锁定。</span></p>
             </div>
@@ -204,7 +204,7 @@
         </section>
 
         <section id="results">
-            <h2><span data-lang="en">Results — and what they don't prove</span><span data-lang="zh">结果——以及它们不能证明什么</span></h2>
+            <h2><span data-lang="en">Does it actually work? And where the evidence stops</span><span data-lang="zh">它到底有没有用？以及证据到哪里为止</span></h2>
             <div class="table-wrap" data-lang="en">
                 <table class="case-table">
                     <thead><tr><th>Metric</th><th>Result</th></tr></thead>

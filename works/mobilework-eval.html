@@ -73,7 +73,7 @@
             <h2><span data-lang="en">The problem</span><span data-lang="zh">问题</span></h2>
             <p><span data-lang="en">Expert systems — single agents and multi-agent expert teams, each an LLM wrapped with tools and a workflow — were being built for the platform. Ship date was close, but quality was judged by feel: is this expert good? Did the prompt fix help? Nobody could answer with data.</span><span data-lang="zh">平台正在开发&ldquo;专家系统&rdquo;：单专家与多智能体专家团，每个都是 LLM 包裹工具与工作流的 agent。上线在即，但质量验收全凭体感——这个专家好不好？改了 Prompt 有没有变好？没有人能拿数据回答。</span></p>
             <p><span data-lang="en">Evaluating agent systems has three traps. Open-ended outputs resist automatic grading: a research digest has no single correct answer. High run-to-run variance means one run proves nothing. And &ldquo;it improved&rdquo; carries a proof burden — numbers measured under different conditions are not comparable.</span><span data-lang="zh">Agent 系统评测有三坑。开放式输出没法自动判分：调研简报没有唯一正确答案。运行方差大：同一配置重跑结果不同，单次运行说明不了什么。而&ldquo;提升了&rdquo;自带证明负担：优化前后不同条件下跑出的数字不可比。</span></p>
-            <p><span data-lang="en">So this project is not a scoring tool. It is an acceptance system: make expert quality comparable, failures attributable, and improvements provable.</span><span data-lang="zh">所以这个项目不是&ldquo;跑分工具&rdquo;，而是验收体系：让专家质量可比、失败可归因、优化效果可证明。</span></p>
+            <p><span data-lang="en">So this project is not a scoring tool. It is an acceptance system: make expert quality comparable, failures attributable, and improvements provable.</span><span data-lang="zh">所以这个项目做的不是跑分工具，是一套验收体系：专家质量能互相比较、失败能找到原因、优化效果能拿数据证明。</span></p>
         </section>
 
         <section id="design">
@@ -92,7 +92,7 @@
             <ul class="decision-grid">
                 <li>
                     <h3><span data-lang="en">1 · Mixed grading, not all-LLM-judge</span><span data-lang="zh">1 · 混合判分，而不是全 LLM 裁判</span></h3>
-                    <p><span data-lang="en">Structured tasks are graded by deterministic assertions (programmatic checks); only open-ended tasks go to an LLM judge with a verbatim rubric plus human spot-checks. Ruled out: all-LLM-as-judge — convenient, but it hands auditability over to the judge's randomness, and judge biases (longer answers, self-model preference) would contaminate every conclusion.</span><span data-lang="zh">结构化任务用确定性断言（程序化校验）判分；只有开放式任务才交给 LLM 裁判，配逐字 rubric 加人工抽查。被否方案：全 LLM-as-judge——省事，但把可复核性拱手让给裁判的随机性，判官偏差（偏好长回答、偏好自家模型输出）会污染所有结论。</span></p>
+                    <p><span data-lang="en">Structured tasks are graded by deterministic assertions (programmatic checks); only open-ended tasks go to an LLM judge with a verbatim rubric plus human spot-checks. Ruled out: all-LLM-as-judge — convenient, but it hands auditability over to the judge's randomness, and judge biases (longer answers, self-model preference) would contaminate every conclusion.</span><span data-lang="zh">结构化任务用确定性断言（程序化校验）判分；只有开放式任务才交给 LLM 裁判，配逐字 rubric 加人工抽查。没选全 LLM-as-judge：省事是省事，但结果能不能复核就交给裁判的随机性了。判官偏差（偏爱长回答、偏爱自家模型的输出）会污染所有结论。</span></p>
                 </li>
                 <li>
                     <h3><span data-lang="en">2 · Same-condition retest, or the gain is not credible</span><span data-lang="zh">2 · 同条件复测，否则提升不可信</span></h3>
@@ -100,7 +100,7 @@
                 </li>
                 <li>
                     <h3><span data-lang="en">3 · Report significance honestly, including the ugly parts</span><span data-lang="zh">3 · 统计显著性如实报告，包括不好看的部分</span></h3>
-                    <p><span data-lang="en">F1 0.96&rarr;0.97 and 0.97&rarr;1.00 are not significant at N=5 (bootstrap); a team pass-rate drop 60%&rarr;40% was tested (Fisher p=1.0) and reported as run variance, not regression. Ruled out: reporting only the flattering numbers — overall pass rate went 82%&rarr;80%, and any &ldquo;major improvement&rdquo; claim would be dismantled by the first interviewer who reads the table.</span><span data-lang="zh">F1 0.96&rarr;0.97 与 0.97&rarr;1.00 在 N=5 下 bootstrap 不显著；专家团通过率 60%&rarr;40% 经 Fisher 检验 p=1.0，判定为运行方差而非退化，如实披露。被否方案：只报好看的数字——整体通过率 82%&rarr;80%，任何&ldquo;大幅提升&rdquo;的说法都会被第一个看表的面试官拆穿。</span></p>
+                    <p><span data-lang="en">F1 0.96&rarr;0.97 and 0.97&rarr;1.00 are not significant at N=5 (bootstrap); a team pass-rate drop 60%&rarr;40% was tested (Fisher p=1.0) and reported as run variance, not regression. Ruled out: reporting only the flattering numbers — overall pass rate went 82%&rarr;80%, and any &ldquo;major improvement&rdquo; claim would be dismantled by the first interviewer who reads the table.</span><span data-lang="zh">F1 0.96&rarr;0.97 和 0.97&rarr;1.00 在 N=5 下 bootstrap 不显著；专家团通过率 60%&rarr;40% 经 Fisher 检验 p=1.0，判定为运行波动、不是退化，照实写了出来。没有只挑好看的数字报：整体通过率其实是 82%&rarr;80%，谁说"大幅提升"，第一个看表的面试官就能拆穿。</span></p>
                 </li>
             </ul>
         </section>
@@ -128,9 +128,9 @@
                     </tbody>
                 </table>
             </div>
-            <p><span data-lang="en">The headline finding: <strong>the judge protocol is a stronger strictness lever than the judge model.</strong> The practical fix is a 40-anchor calibratable benchmark — real deliverables with known verdicts under both protocols. Any judge implementation must reproduce the known verdicts on the anchors before it is allowed to score anything.</span><span data-lang="zh">最重要的发现：<strong>判官协议是比判官模型更强的严格度杠杆。</strong>落地为 40 锚点可校准 benchmark——真实交付物加双协议下的已知结论；任何判官实现上线前必须先在锚点上复现已知结论，不通过则协议未对齐，不得出分。</span></p>
+            <p><span data-lang="en">The headline finding: <strong>the judge protocol is a stronger strictness lever than the judge model.</strong> The practical fix is a 40-anchor calibratable benchmark — real deliverables with known verdicts under both protocols. Any judge implementation must reproduce the known verdicts on the anchors before it is allowed to score anything.</span><span data-lang="zh">最关键的发现：<strong>判官协议比判官模型更能影响严格度。</strong>据此做了一个 40 锚点的可校准 benchmark——真实交付物，加上两种协议下已知的结论。任何判官实现上线前，都得先在这 40 个锚点上复现已知结论；复现不了说明协议还没对齐，就不给分。</span></p>
             <div class="callout">
-                <p><span data-lang="en"><strong>One rule this bought us.</strong> A benchmark publishes its measurement protocol, not just its score. A number untethered from the protocol that produced it cannot be compared, reproduced, or defended — the &plusmn;13% swing above is what happens when you try.</span><span data-lang="zh"><strong>这条工作换来的规则。</strong>benchmark 发布的是测量协议，而不只是分数。脱离产生它的协议，数字既不可比、也不可复现、更无法辩护——上面的 &plusmn;13% 摆幅就是无视这一点的下场。</span></p>
+                <p><span data-lang="en"><strong>One rule this bought us.</strong> A benchmark publishes its measurement protocol, not just its score. A number untethered from the protocol that produced it cannot be compared, reproduced, or defended — the &plusmn;13% swing above is what happens when you try.</span><span data-lang="zh"><strong>这件事换来一条规则。</strong>benchmark 要发布的是测量协议，不只是分数。数字一旦脱离产生它的协议，就没法比较、没法复现、也没法解释——上面那个 &plusmn;13% 的摆幅，就是忽略这条规则的后果。</span></p>
             </div>
         </section>
 
@@ -165,7 +165,7 @@
                 <figcaption><span data-lang="en">The before/after view: across all 8 cases, one improved, zero regressed, twenty-five assertions unchanged — with per-case duration deltas that exposed the optimized experts' token cost increase.</span><span data-lang="zh">看板的前后对比视图：8 个 case 汇总，1 项提升、0 项退化、25 项断言不变——逐 case 的耗时差同时暴露了优化版专家的 token 成本上升。</span></figcaption>
             </figure>
             <p><span data-lang="en">Delivery scale: 80 formal runs (89 archived including fully documented retries), 20 retests with zero regressions, three control arms (expert version, model tier, no-expert) verifying the experts' gain over a bare model, and 15 of 16 hard acceptance gates verified. Human review comments flow back through the dashboard into the next optimization round.</span><span data-lang="zh">交付规模：80 次正式运行（含全程留痕的重试共归档 89 次）、20 次复测零退化、三组对照实验（专家版本 × 模型档位 × 有无专家）验证专家相对裸模型的实际增益、16 项硬门槛核验通过 15 项。人工评审意见经看板回流，进入下一轮优化。</span></p>
-            <p><span data-lang="en">What the numbers don't prove: at N=5, most gains cannot reach statistical significance — that is the brief's sample size, and the reports state the boundary (&plusmn;30&ndash;40pp confidence intervals) instead of hiding it. This limitation is exactly what triggered the evaluator-trustworthiness work above.</span><span data-lang="zh">数字不能证明的：N=5 是任务书口径，小样本下大多数提升无法达到统计显著——报告里明确标注了结论边界（置信区间 &plusmn;30&ndash;40 个百分点），而不是把它藏起来。这个局限正是上面&ldquo;让评测者可信&rdquo;工作的直接起因。</span></p>
+            <p><span data-lang="en">What the numbers don't prove: at N=5, most gains cannot reach statistical significance — that is the brief's sample size, and the reports state the boundary (&plusmn;30&ndash;40pp confidence intervals) instead of hiding it. This limitation is exactly what triggered the evaluator-trustworthiness work above.</span><span data-lang="zh">数字不能证明的部分：N=5 是任务书定的样本量，这么小的样本下，大多数提升达不到统计显著。报告里把结论边界写明了（置信区间 &plusmn;30&ndash;40 个百分点），没有藏起来。正是这个局限，让我去做了上面那套"让评测者可信"的工作。</span></p>
         </section>
 
         <section id="reflection">
