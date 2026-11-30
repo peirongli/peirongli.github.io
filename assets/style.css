@@ -1158,6 +1158,42 @@ pre.diagram {
 }
 
 /* Portfolio list page */
+.case-groups {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.case-group {
+  --sec: var(--accent);
+  --sec-rgb: var(--accent-rgb);
+}
+
+.case-group--games {
+  --sec: var(--teal);
+  --sec-rgb: var(--teal-rgb);
+}
+
+.case-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--sec);
+}
+
+.case-group-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(var(--sec-rgb), 0.25);
+}
+
+.case-group .case-list {
+  margin-top: 0.9rem;
+}
+
 .case-list {
   list-style: none;
   padding: 0;
@@ -1167,6 +1203,10 @@ pre.diagram {
 }
 
 .case-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 1.5rem;
+  align-items: start;
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -1180,6 +1220,31 @@ pre.diagram {
   box-shadow: 0 8px 20px var(--shadow);
   border-color: rgba(var(--sec-rgb), 0.4);
 }
+
+.case-body {
+  min-width: 0;
+}
+
+.case-thumb {
+  position: relative;
+  align-self: center;
+  width: 240px;
+  height: 280px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.case-thumb img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 
 .case-list h3 {
   margin: 0.35rem 0 0.45rem;
@@ -1229,8 +1294,25 @@ pre.diagram {
 }
 
 @media only screen and (max-width: 768px) {
+  .case-groups {
+    gap: 1.75rem;
+  }
+
+  .case-group-title {
+    font-size: 1rem;
+  }
+
   .case-list > li {
+    grid-template-columns: 1fr;
+    gap: 1rem;
     padding: 1.1rem 1.15rem;
+  }
+
+  .case-thumb {
+    align-self: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 6 / 7;
   }
 
   .stat-band {
@@ -1254,4 +1336,236 @@ pre.diagram {
   color: var(--text-muted);
   font-size: 0.85rem;
   margin: 1.1rem 0 0;
+}
+
+/* ============ Portfolio guide bot ============ */
+.guide {
+  position: fixed;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 170;
+  font-size: 0.9rem;
+}
+
+.guide [hidden] {
+  display: none !important;
+}
+
+.guide-bot {
+  width: 3.4rem;
+  height: 3.4rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(var(--accent-rgb), 0.35);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.guide-bot:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.guide-bot:focus-visible,
+.guide-panel button:focus-visible,
+.guide-panel a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.guide-bot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: guide-float 3.4s ease-in-out infinite;
+}
+
+.guide-line-art {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.guide-dot,
+.guide-eye-white {
+  fill: #ffffff;
+}
+
+.guide-pupil {
+  fill: var(--accent);
+  transform: translate(var(--gx, 0px), var(--gy, 0px));
+  transition: transform 0.12s ease-out;
+}
+
+.guide-blush {
+  fill: rgba(255, 255, 255, 0.4);
+}
+
+.guide-body {
+  fill: rgba(255, 255, 255, 0.18);
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.guide-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: guide-blink 5.6s infinite;
+}
+
+@keyframes guide-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes guide-blink {
+  0%, 92%, 96%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.08); }
+}
+
+.guide-hint {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.6rem);
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.guide-hint::after {
+  content: "";
+  position: absolute;
+  right: 1.2rem;
+  top: 100%;
+  border: 5px solid transparent;
+  border-top-color: var(--text);
+}
+
+.guide-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.6rem);
+  width: 17rem;
+  max-width: calc(100vw - 3rem);
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-secondary);
+  box-shadow: 0 10px 28px var(--shadow-lg);
+}
+
+.guide-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.guide-panel-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.guide-close {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.2rem;
+}
+
+.guide-close:hover {
+  color: var(--text);
+}
+
+.guide-view {
+  margin-top: 0.6rem;
+}
+
+.guide-action,
+.guide-back {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0;
+  border: none;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-light);
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.guide-action:hover,
+.guide-back:hover {
+  color: var(--accent);
+}
+
+.guide-back {
+  justify-content: flex-start;
+  color: var(--text-muted);
+}
+
+.guide-line {
+  margin: 0;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-light);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.case-list > li.guide-target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
+}
+
+@media only screen and (max-width: 768px) {
+  .guide {
+    right: 1rem;
+    top: 50%;
+    bottom: auto;
+  }
+
+  .guide-hint {
+    max-width: 11rem;
+    white-space: normal;
+  }
+
+  .guide-panel {
+    width: 16rem;
+    max-width: calc(100vw - 2rem);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-bot svg,
+  .guide-eyes {
+    animation: none;
+  }
+
+  .guide-pupil {
+    transition: none;
+  }
 }

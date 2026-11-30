@@ -16,7 +16,7 @@
         } catch (e) {}
     </script>
 </head>
-<body>
+<body class="portfolio-page">
     <div class="progress-bar" aria-hidden="true"></div>
 
     <header class="site-header">
@@ -41,42 +41,68 @@
                 </div>
             </div>
             <p><span data-lang="en">Selected case studies — product work with the evidence attached. Each case documents the problem, the decisions (including the ones I ruled out), the evaluation, and the honest limits of the results.</span><span data-lang="zh">精选案例研究——附带证据的产品工作。每个案例记录问题、关键决策（包括被否掉的方案）、评测方法，以及结果的诚实边界。</span></p>
-            <ul class="case-list">
-                <li>
-                    <span class="badge"><span data-lang="en">AI Product · Solo · 0 to 1</span><span data-lang="zh">AI 产品 · 独立开发 · 从 0 到 1</span></span>
-                    <span class="badge"><span data-lang="en">MIT open source</span><span data-lang="zh">MIT 开源</span></span>
-                    <h3><a href="works/note-jarvis.html">Note Jarvis</a></h3>
-                    <p class="case-one-liner"><span data-lang="en">A local-first AI memory system where every memory is a pull request — extraction with evidence, human-reviewed merges, conflicts that never silently overwrite.</span><span data-lang="zh">本地优先的 AI 记忆系统：每条记忆都是一个 Pull Request——带证据的抽取、人工审查的合并、永不静默覆盖的冲突处理。</span></p>
-                    <ul class="stat-chips">
-                        <li><span data-lang="en">Retrieval MRR 0.95</span><span data-lang="zh">检索 MRR 0.95</span></li>
-                        <li><span data-lang="en">Auto-confirm errors 0%</span><span data-lang="zh">自动确认误判 0%</span></li>
-                        <li><span data-lang="en">External hit@4 0.815</span><span data-lang="zh">外部 hit@4 0.815</span></li>
-                        <li><span data-lang="en">16 eval loops</span><span data-lang="zh">16 个评估闭环</span></li>
+            <div class="case-groups">
+                <div class="case-group case-group--products">
+                    <h2 class="case-group-title"><span data-lang="en">AI products &amp; evaluation</span><span data-lang="zh">AI 产品与评测</span></h2>
+                    <ul class="case-list">
+                        <li id="case-note-jarvis">
+                            <div class="case-body">
+                                <span class="badge"><span data-lang="en">AI Product · Solo · 0 to 1</span><span data-lang="zh">AI 产品 · 独立开发 · 从 0 到 1</span></span>
+                                <span class="badge"><span data-lang="en">MIT open source</span><span data-lang="zh">MIT 开源</span></span>
+                                <h3><a href="works/note-jarvis.html">Note Jarvis</a></h3>
+                                <p class="case-one-liner"><span data-lang="en">A local-first AI memory system where every memory is a pull request — extraction with evidence, human-reviewed merges, conflicts that never silently overwrite.</span><span data-lang="zh">本地优先的 AI 记忆系统：每条记忆都是一个 Pull Request——带证据的抽取、人工审查的合并、永不静默覆盖的冲突处理。</span></p>
+                                <ul class="stat-chips">
+                                    <li><span data-lang="en">Retrieval MRR 0.95</span><span data-lang="zh">检索 MRR 0.95</span></li>
+                                    <li><span data-lang="en">Auto-confirm errors 0%</span><span data-lang="zh">自动确认误判 0%</span></li>
+                                    <li><span data-lang="en">External hit@4 0.815</span><span data-lang="zh">外部 hit@4 0.815</span></li>
+                                    <li><span data-lang="en">16 eval loops</span><span data-lang="zh">16 个评估闭环</span></li>
+                                </ul>
+                                <p class="case-cta"><a href="works/note-jarvis.html"><span data-lang="en">View case study &rarr;</span><span data-lang="zh">查看案例 &rarr;</span></a></p>
+                            </div>
+                            <div class="case-thumb case-thumb--jarvis">
+                                <img src="./assets/images/note-jarvis-portrait.png" alt="Note Jarvis memory pull request queue" loading="lazy" decoding="async">
+                            </div>
+                        </li>
+                        <li id="case-eval">
+                            <div class="case-body">
+                                <span class="badge"><span data-lang="en">AI Evaluation · Industry internship</span><span data-lang="zh">AI 评测 · 企业实习</span></span>
+                                <span class="badge"><span data-lang="en">Solo, end to end</span><span data-lang="zh">独立完成</span></span>
+                                <h3><a href="works/mobilework-eval.html">Eval System for Multi-Agent Experts</a></h3>
+                                <p class="case-one-liner"><span data-lang="en">The measurement layer for AI expert systems: an 8-case matrix, 80 formal runs with a full evidence chain, same-condition retests — plus a self-driven benchmark that publishes its judge protocol.</span><span data-lang="zh">AI 专家系统的度量层：8 案例矩阵、80 次带证据链的正式运行、同条件复测——外加一个自选的、发布判官协议的 benchmark。</span></p>
+                                <ul class="stat-chips">
+                                    <li><span data-lang="en">80 formal runs</span><span data-lang="zh">80 次正式运行</span></li>
+                                    <li><span data-lang="en">0 regressions in 20 retests</span><span data-lang="zh">20 次复测零退化</span></li>
+                                    <li><span data-lang="en">Judge protocol swing &plusmn;13%</span><span data-lang="zh">判官协议摆幅 &plusmn;13%</span></li>
+                                    <li><span data-lang="en">40 calibration anchors</span><span data-lang="zh">40 个校准锚点</span></li>
+                                </ul>
+                                <p class="case-cta"><a href="works/mobilework-eval.html"><span data-lang="en">View case study &rarr;</span><span data-lang="zh">查看案例 &rarr;</span></a></p>
+                            </div>
+                            <div class="case-thumb case-thumb--eval">
+                                <img src="./assets/images/eval-portrait.png" alt="Evaluation matrix across eight cases and five runs" loading="lazy" decoding="async">
+                            </div>
+                        </li>
                     </ul>
-                    <p class="case-cta"><a href="works/note-jarvis.html"><span data-lang="en">View case study &rarr;</span><span data-lang="zh">查看案例 &rarr;</span></a></p>
-                </li>
-                <li>
-                    <span class="badge"><span data-lang="en">AI Evaluation · Industry internship</span><span data-lang="zh">AI 评测 · 企业实习</span></span>
-                    <span class="badge"><span data-lang="en">Solo, end to end</span><span data-lang="zh">独立完成</span></span>
-                    <h3><a href="works/mobilework-eval.html">Eval System for Multi-Agent Experts</a></h3>
-                    <p class="case-one-liner"><span data-lang="en">The measurement layer for AI expert systems: an 8-case matrix, 80 formal runs with a full evidence chain, same-condition retests — plus a self-driven benchmark that publishes its judge protocol.</span><span data-lang="zh">AI 专家系统的度量层：8 案例矩阵、80 次带证据链的正式运行、同条件复测——外加一个自选的、发布判官协议的 benchmark。</span></p>
-                    <ul class="stat-chips">
-                        <li><span data-lang="en">80 formal runs</span><span data-lang="zh">80 次正式运行</span></li>
-                        <li><span data-lang="en">0 regressions in 20 retests</span><span data-lang="zh">20 次复测零退化</span></li>
-                        <li><span data-lang="en">Judge protocol swing &plusmn;13%</span><span data-lang="zh">判官协议摆幅 &plusmn;13%</span></li>
-                        <li><span data-lang="en">40 calibration anchors</span><span data-lang="zh">40 个校准锚点</span></li>
+                </div>
+                <div class="case-group case-group--games">
+                    <h2 class="case-group-title"><span data-lang="en">AI games</span><span data-lang="zh">AI 游戏</span></h2>
+                    <ul class="case-list">
+                        <li id="case-rps">
+                            <div class="case-body">
+                                <span class="badge"><span data-lang="en">Open Source</span><span data-lang="zh">开源</span></span>
+                                <span class="badge"><span data-lang="en">Game Jam</span><span data-lang="zh">Game Jam</span></span>
+                                <h3><a href="works/smart-rps.html">Smart Rock-Paper-Scissors</a></h3>
+                                <p class="case-one-liner"><span data-lang="en">RPS against an AI that reads your habits but shows you nothing. The difficulty curve turned out to be backwards — fixed-pattern bluffing won 58.5% — so I rebuilt it on 3,000 simulated matches until no single strategy dominated.</span><span data-lang="zh">和一个看得穿你习惯、却对你毫无提示的 AI 玩石头剪刀布。难度曲线一度是反的——固定模式撒谎能赢到 58.5%——于是我用 3000 场模拟重做了一遍，直到没有任何单一策略能碾压。</span></p>
+                                <p class="case-cta"><a href="works/smart-rps.html"><span data-lang="en">View case study &rarr;</span><span data-lang="zh">查看案例 &rarr;</span></a></p>
+                                <p class="case-src"><span data-lang="en">Born at an <a href="https://space.agentlandlab.com/games/smart_rps">Agentland game jam</a> — original build still playable.</span><span data-lang="zh">生于 <a href="https://space.agentlandlab.com/games/smart_rps">Agentland game jam</a>，原版构建仍在线可玩。</span></p>
+                            </div>
+                            <div class="case-thumb case-thumb--rps">
+                                <img src="./assets/images/smart-rps-portrait.png" alt="Rock, paper and scissors hand gestures" loading="lazy" decoding="async">
+                            </div>
+                        </li>
                     </ul>
-                    <p class="case-cta"><a href="works/mobilework-eval.html"><span data-lang="en">View case study &rarr;</span><span data-lang="zh">查看案例 &rarr;</span></a></p>
-                </li>
-                <li>
-                    <span class="badge"><span data-lang="en">Open Source</span><span data-lang="zh">开源</span></span>
-                    <span class="badge"><span data-lang="en">Game Jam</span><span data-lang="zh">Game Jam</span></span>
-                    <h3><a href="works/smart-rps.html">Smart Rock-Paper-Scissors</a></h3>
-                    <p class="case-one-liner"><span data-lang="en">RPS against an AI that reads your habits but shows you nothing. The difficulty curve turned out to be backwards — fixed-pattern bluffing won 58.5% — so I rebuilt it on 3,000 simulated matches until no single strategy dominated.</span><span data-lang="zh">和一个看得穿你习惯、却对你毫无提示的 AI 玩石头剪刀布。难度曲线一度是反的——固定模式撒谎能赢到 58.5%——于是我用 3000 场模拟重做了一遍，直到没有任何单一策略能碾压。</span></p>
-                    <p class="case-cta"><a href="works/smart-rps.html"><span data-lang="en">View case study &rarr;</span><span data-lang="zh">查看案例 &rarr;</span></a></p>
-                    <p class="case-src"><span data-lang="en">Born at an <a href="https://space.agentlandlab.com/games/smart_rps">Agentland game jam</a> — original build still playable.</span><span data-lang="zh">生于 <a href="https://space.agentlandlab.com/games/smart_rps">Agentland game jam</a>，原版构建仍在线可玩。</span></p>
-                </li>
-            </ul>
+                </div>
+                <!-- Add a third .case-group here when the design case study is ready. -->
+            </div>
             <p class="more-note"><span data-lang="en">More case studies are on the way.</span><span data-lang="zh">更多案例整理中。</span></p>
         </section>
     </main>
@@ -84,6 +110,53 @@
     <footer class="site-footer">
         <p>&copy; 2025 Peirong LI's Personal Website. All rights reserved.</p>
     </footer>
+
+    <div class="guide" id="guide">
+        <p class="guide-hint" id="guide-hint"><span data-lang="en">Hi — want a quick tour?</span><span data-lang="zh">嗨，要我带你快速看看吗？</span></p>
+        <div class="guide-panel" id="guide-panel" role="region" aria-label="Portfolio guide / 作品集导览" hidden>
+            <div class="guide-panel-head">
+                <p class="guide-panel-title" data-guide-title="menu"><span data-lang="en">Where should we start?</span><span data-lang="zh">想从哪里看起？</span></p>
+                <p class="guide-panel-title" data-guide-title="overview" hidden><span data-lang="en">30-second overview</span><span data-lang="zh">30 秒看懂作品集</span></p>
+                <p class="guide-panel-title" data-guide-title="roles" hidden><span data-lang="en">Pick your angle</span><span data-lang="zh">按角色看</span></p>
+                <button type="button" class="guide-close" data-guide-close aria-label="Close guide / 关闭导览">&times;</button>
+            </div>
+            <div class="guide-view" data-guide-view="menu">
+                <button type="button" class="guide-action" data-guide-show="overview"><span data-lang="en">30-second overview</span><span data-lang="zh">30 秒看懂作品集</span><span aria-hidden="true">&rarr;</span></button>
+                <button type="button" class="guide-action" data-guide-show="roles"><span data-lang="en">Jump by role</span><span data-lang="zh">按角色快速跳转</span><span aria-hidden="true">&rarr;</span></button>
+            </div>
+            <div class="guide-view" data-guide-view="overview" hidden>
+                <p class="guide-line"><span data-lang="en">Note Jarvis — local-first memory system, MRR 0.95.</span><span data-lang="zh">Note Jarvis — 本地优先记忆系统，MRR 0.95。</span></p>
+                <p class="guide-line"><span data-lang="en">Eval System — 80 formal runs, full evidence chain.</span><span data-lang="zh">Eval System — 80 次正式运行，带完整证据链。</span></p>
+                <p class="guide-line"><span data-lang="en">Smart RPS — 3,000 simulations, no dominant strategy.</span><span data-lang="zh">Smart RPS — 3000 场模拟，没有单一策略碾压。</span></p>
+                <button type="button" class="guide-back" data-guide-back><span data-lang="en">&larr; Back</span><span data-lang="zh">&larr; 返回</span></button>
+            </div>
+            <div class="guide-view" data-guide-view="roles" hidden>
+                <button type="button" class="guide-action" data-guide-jump="case-eval"><span data-lang="en">Recruiter — start with the eval system</span><span data-lang="zh">招聘官 — 先看评测项目</span><span aria-hidden="true">&rarr;</span></button>
+                <button type="button" class="guide-action" data-guide-jump="case-note-jarvis"><span data-lang="en">Engineer — see conflict handling</span><span data-lang="zh">工程师 — 看冲突处理</span><span aria-hidden="true">&rarr;</span></button>
+                <button type="button" class="guide-action" data-guide-jump="case-rps"><span data-lang="en">Gamedev — see the AI difficulty curve</span><span data-lang="zh">游戏开发者 — 看 AI 难度曲线</span><span aria-hidden="true">&rarr;</span></button>
+                <button type="button" class="guide-back" data-guide-back><span data-lang="en">&larr; Back</span><span data-lang="zh">&larr; 返回</span></button>
+            </div>
+        </div>
+        <button type="button" class="guide-bot" id="guide-bot" aria-label="Portfolio guide / 作品集导览" aria-expanded="false" aria-controls="guide-panel">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <line class="guide-line-art" x1="32" y1="13" x2="32" y2="7" />
+                <circle class="guide-dot" cx="32" cy="6" r="2.6" />
+                <rect class="guide-line-art" x="7" y="21" width="6" height="14" rx="3" />
+                <rect class="guide-line-art" x="51" y="21" width="6" height="14" rx="3" />
+                <rect class="guide-line-art" x="12" y="13" width="40" height="32" rx="13" />
+                <g class="guide-eyes">
+                    <ellipse class="guide-eye-white" cx="24" cy="29" rx="5" ry="6" />
+                    <ellipse class="guide-eye-white" cx="40" cy="29" rx="5" ry="6" />
+                    <circle class="guide-pupil" cx="24" cy="29" r="2.2" />
+                    <circle class="guide-pupil" cx="40" cy="29" r="2.2" />
+                </g>
+                <path class="guide-line-art" d="M27 38 Q32 42 37 38" />
+                <circle class="guide-blush" cx="18" cy="36" r="2.4" />
+                <circle class="guide-blush" cx="46" cy="36" r="2.4" />
+                <rect class="guide-body" x="23" y="45" width="18" height="9" rx="4.5" />
+            </svg>
+        </button>
+    </div>
 
     <button class="to-top" type="button" aria-label="Back to top">&uarr;</button>
     <script src="./assets/main.js" defer></script>
